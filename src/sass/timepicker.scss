@@ -191,7 +191,7 @@ $rangeThumbBg: #dedede;
     }
 
     &::-webkit-slider-thumb {
-      margin-top: -$rangeThumbSize/2;
+      margin-top: -$rangeThumbSize * 0.5;
     }
 
     //  Track

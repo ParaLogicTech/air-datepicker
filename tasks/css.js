@@ -1,10 +1,11 @@
-var gulp = require('gulp'),
+var finished = require('stream/promises').finished,
+    gulp = require('gulp'),
     rename = require('gulp-rename'),
-    sass = require('gulp-sass'),
+    sass = require('gulp-sass')(require('sass')),
     postcss = require('gulp-postcss'),
-    autoprefixer = require('autoprefixer')({ browsers: ['last 2 versions'] }),
+    autoprefixer = require('autoprefixer')({ overrideBrowserslist: ['last 2 versions'] }),
     clone = require('gulp-clone'),
-    minify = require('gulp-minify-css'),
+    minify = require('gulp-clean-css'),
     concat = require('gulp-concat');
 
 module.exports = function () {
@@ -13,12 +14,15 @@ module.exports = function () {
         .pipe(sass().on('error', sass.logError))
         .pipe(postcss([autoprefixer]));
 
-    stream.pipe(clone())
+    var min = stream.pipe(clone())
         .pipe(minify())
         .pipe(rename('datepicker.min.css'))
         .pipe(gulp.dest('dist/css'));
 
-    stream.pipe(clone())
+    var full = stream.pipe(clone())
         .pipe(rename('datepicker.css'))
-        .pipe(gulp.dest('dist/css'))
+        .pipe(gulp.dest('dist/css'));
+
+    // gulp 4+ waits on the returned promise
+    return Promise.all([finished(min), finished(full)]);
 };

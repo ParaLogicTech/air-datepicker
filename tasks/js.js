@@ -1,4 +1,5 @@
-var gulp = require('gulp'),
+var finished = require('stream/promises').finished,
+    gulp = require('gulp'),
     rename = require('gulp-rename'),
     uglify = require('gulp-uglify'),
     clone = require('gulp-clone'),
@@ -15,12 +16,15 @@ module.exports = function () {
         .pipe(concat('datepicker.js'))
         .pipe(wrap(';(function (window, $, undefined) { <%=contents%> })(window, jQuery);'));
 
-    stream.pipe(clone())
+    var full = stream.pipe(clone())
         .pipe(gulp.dest('dist/js'));
 
-    stream.pipe(clone())
+    var min = stream.pipe(clone())
         .pipe(uglify())
         .pipe(rename('datepicker.min.js'))
-        .pipe(gulp.dest('dist/js'))
+        .pipe(gulp.dest('dist/js'));
+
+    // gulp 4+ waits on the returned promise
+    return Promise.all([finished(full), finished(min)]);
 
 };

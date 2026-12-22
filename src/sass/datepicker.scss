@@ -79,7 +79,7 @@
 
 //  Pointer
 // -------------------------------------------------
-$pointerHalfSize: $datepickerPointerSize / 2 - 1;
+$pointerHalfSize: $datepickerPointerSize * 0.5 - 1;
 
 .datepicker--pointer {
   position: absolute;
