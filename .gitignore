@@ -1,3 +1,7 @@
 /.idea
 node_modules
 bower_components
+# built on the release runner, never committed
+dist
+test-results
+playwright-report

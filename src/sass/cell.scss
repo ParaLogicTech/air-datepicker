@@ -125,7 +125,7 @@
 // -------------------------------------------------
 
 .datepicker--cell-day {
-  width: (100/7)#{'%'};
+  width: calc(100% / 7);
 
   &.-other-month- {
     @extend %otherMonth;
@@ -164,7 +164,7 @@
 // -------------------------
 
 .datepicker--cell-year {
-  width: 100% / $datepickerYearsPerRow;
+  width: calc(100% / #{$datepickerYearsPerRow});
   height: 33.33%;
 
   &.-other-decade- {

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Air Datepicker tests</title>
+    <!-- the built files, as frappe loads them -->
+    <link rel="stylesheet" href="../dist/css/datepicker.min.css"/>
+    <script src="../node_modules/jquery/dist/jquery.min.js"></script>
+    <script src="../dist/js/datepicker.min.js"></script>
+    <script src="../dist/js/i18n/datepicker.en.js"></script>
+</head>
+<body>
+    <input id="popup" type="text" style="margin: 40px;">
+    <div id="inline" style="margin: 40px;"></div>
+    <script>
+        window.popup = $('#popup').datepicker({ language: 'en' }).data('datepicker');
+        window.inline_selected = [];
+        window.inline = $('#inline').datepicker({
+            language: 'en',
+            todayButton: new Date(2026, 0, 20),
+            startDate: new Date(2026, 0, 1),
+            onSelect: function (formatted) {
+                window.inline_selected.push(formatted);
+            }
+        }).data('datepicker');
+    </script>
+</body>
+</html>
